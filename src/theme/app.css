@@ -1,0 +1,271 @@
+body {
+  background: #f5f4ed;
+}
+
+ion-content {
+  --background: #f5f4ed;
+}
+
+ion-toolbar {
+  --min-height: 60px;
+  --padding-start: 14px;
+  --padding-end: 14px;
+}
+
+ion-title {
+  font-size: 1.08rem;
+  font-weight: 750;
+}
+
+ion-tab-bar {
+  --border: 1px solid #e8e7df;
+  padding: 5px 0 max(5px, env(safe-area-inset-bottom));
+}
+
+ion-tab-button {
+  --color: #738078;
+  --color-selected: #226b4f;
+  font-size: 0.72rem;
+}
+
+.vista-contenidor {
+  width: min(100%, 720px);
+  margin: 0 auto;
+  padding: 18px 18px 34px;
+}
+
+.estat-connexio {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  color: #226b4f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.estat-connexio ion-icon {
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+.estat-connexio--offline {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #fff0ed;
+  color: #9c302a;
+}
+
+.missatge-xarxa {
+  margin: -12px 0 22px;
+  color: #9c302a;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.presentacio {
+  margin-bottom: 22px;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #226b4f, #33815c);
+  color: #ffffff;
+}
+
+.presentacio--compacta {
+  padding: 21px 23px;
+}
+
+.presentacio__etiqueta {
+  margin: 0 0 8px;
+  color: #d7eddf;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.presentacio h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(1.7rem, 7vw, 2.2rem);
+  font-weight: 760;
+  line-height: 1.12;
+}
+
+.presentacio > p:last-child {
+  margin: 10px 0 0;
+  color: #e3f0e7;
+  line-height: 1.45;
+}
+
+.formulari-afegir,
+.formulari-cerca {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-bottom: 26px;
+}
+
+.camp-producte {
+  flex: 1;
+  min-width: 0;
+  --background: #ffffff;
+  --border-radius: 15px;
+  --padding-start: 14px;
+  --inner-padding-end: 12px;
+  --highlight-color-focused: #226b4f;
+  box-shadow: 0 5px 18px rgb(34 53 43 / 5%);
+}
+
+.camp-producte ion-input {
+  min-height: 58px;
+  --padding-top: 9px;
+  --padding-bottom: 9px;
+}
+
+.formulari-afegir ion-button,
+.formulari-cerca ion-button {
+  min-height: 56px;
+  margin: 0;
+  --border-radius: 15px;
+  font-weight: 700;
+}
+
+.boto-afegir {
+  min-width: 92px;
+}
+
+.titol-seccio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 2px 12px;
+}
+
+.titol-seccio h2 {
+  margin: 0;
+  font-size: 1.22rem;
+  font-weight: 750;
+}
+
+.titol-seccio p {
+  margin: 4px 0 0;
+  color: #748078;
+  font-size: 0.84rem;
+}
+
+.llista-productes {
+  padding: 0;
+  background: transparent;
+}
+
+ion-item.producte-fila {
+  --background: #ffffff;
+  --border-radius: 17px;
+  --padding-start: 11px;
+  --inner-padding-end: 7px;
+  --min-height: 76px;
+  margin-bottom: 10px;
+  border-radius: 17px;
+  box-shadow: 0 4px 15px rgb(34 53 43 / 5%);
+}
+
+.producte-fila__imatge {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  margin: 0 12px 0 0;
+  border-radius: 13px;
+  background: #f4f3ec;
+  object-fit: contain;
+}
+
+.producte-fila__imatge--buit {
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+}
+
+.producte-fila ion-label h2 {
+  color: #24352b;
+  font-size: 0.96rem;
+  font-weight: 680;
+}
+
+.producte-fila ion-label p {
+  color: #748078;
+  font-size: 0.78rem;
+}
+
+.producte-fila__unitats {
+  color: #226b4f !important;
+  font-weight: 650;
+}
+
+.producte-fila__accions {
+  display: flex;
+  align-items: center;
+}
+
+.producte-fila__accions ion-button {
+  --padding-start: 7px;
+  --padding-end: 7px;
+  min-height: 44px;
+}
+
+.producte-fila__accions ion-icon {
+  font-size: 1.35rem;
+}
+
+.estat-buit {
+  margin-top: 18px;
+  padding: 32px 22px;
+  border: 1px dashed #d1d6cc;
+  border-radius: 22px;
+  color: #748078;
+  text-align: center;
+}
+
+.estat-buit__icona {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 2rem;
+}
+
+.estat-buit h2,
+.estat-buit h3 {
+  margin: 0;
+  color: #24352b;
+  font-size: 1.05rem;
+}
+
+.estat-buit p {
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.estat-carrega {
+  margin: 8px 0 22px;
+  color: #64736a;
+  font-size: 0.88rem;
+}
+
+.missatge-error {
+  padding: 13px 15px;
+  border-radius: 13px;
+  background: #fff0ed;
+  color: #9c302a;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 560px) {
+  .vista-contenidor {
+    padding: 26px 26px 40px;
+  }
+
+  .presentacio {
+    padding: 29px;
+  }
+}

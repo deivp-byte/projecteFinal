@@ -1,9 +1,9 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'io.ionic.starter',
-  appName: 'projecteFinal',
-  webDir: 'dist'
+  appId: 'cat.cistella.app',
+  appName: 'Cistella',
+  webDir: 'dist',
 };
 
 export default config;

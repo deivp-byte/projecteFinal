@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Cistella</string>
+    <string name="title_activity_main">Cistella</string>
+    <string name="package_name">cat.cistella.app</string>
+    <string name="custom_url_scheme">cat.cistella.app</string>
+</resources>
