@@ -62,7 +62,15 @@ const Cerca: React.FC = () => {
       setResultats(await cercarProductesAPI(terme));
     } catch (error) {
       console.error('No s’ha pogut cercar a Open Food Facts.', error);
-      setError('Ara no podem carregar els productes. Comprova la connexió i torna-ho a provar.');
+      setError(
+        error instanceof Error && error.message.startsWith('Open Food Facts ha respost')
+          ? error.message
+          : error instanceof Error && error.message.includes('límit temporal')
+            ? error.message
+            : error instanceof Error && error.message.includes('autenticació')
+              ? error.message
+              : 'No s’ha pogut connectar amb Open Food Facts. Comprova la connexió i torna-ho a provar.',
+      );
     } finally {
       setCarregant(false);
     }

@@ -26,7 +26,7 @@ function llegirTextProducte(producte: ProducteAPI, camp: keyof ProducteAPI): str
 }
 
 export async function cercarProductesAPI(consulta: string): Promise<ProducteNou[]> {
-  const urlBase = import.meta.env.VITE_API_URL;
+  const urlBase = import.meta.env.VITE_API_URL || 'https://world.openfoodfacts.org';
 
   if (!urlBase) {
     throw new Error('Falta configurar VITE_API_URL al fitxer .env.');
@@ -57,7 +57,13 @@ export async function cercarProductesAPI(consulta: string): Promise<ProducteNou[
   });
 
   if (resposta.status < 200 || resposta.status >= 300) {
-    throw new Error(`Open Food Facts ha respost amb l'estat ${resposta.status}.`);
+    const missatge =
+      resposta.status === 401 || resposta.status === 403
+        ? 'L’API ha rebutjat la petició. Revisa l’autenticació de staging.'
+        : resposta.status === 429
+          ? 'S’ha assolit el límit temporal de cerques. Torna-ho a provar més tard.'
+          : `Open Food Facts ha respost amb l'estat ${resposta.status}.`;
+    throw new Error(missatge);
   }
 
   if (!esRespostaAPI(resposta.data)) {

@@ -62,3 +62,25 @@ test('informa si el servidor no accepta la cerca', async () => {
 
   await expect(cercarProductesAPI('pa')).rejects.toThrow("Open Food Facts ha respost amb l'estat 503.");
 });
+
+test('explica quan staging rebutja l’autenticació', async () => {
+  vi.mocked(CapacitorHttp.get).mockResolvedValue({
+    data: {},
+    status: 401,
+    headers: {},
+    url: 'https://world.openfoodfacts.net/cgi/search.pl',
+  });
+
+  await expect(cercarProductesAPI('pa')).rejects.toThrow('Revisa l’autenticació de staging.');
+});
+
+test('limita la cerca quan l’API respon 429', async () => {
+  vi.mocked(CapacitorHttp.get).mockResolvedValue({
+    data: {},
+    status: 429,
+    headers: {},
+    url: 'https://world.openfoodfacts.org/cgi/search.pl',
+  });
+
+  await expect(cercarProductesAPI('pa')).rejects.toThrow('límit temporal de cerques');
+});
