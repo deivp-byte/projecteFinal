@@ -98,11 +98,12 @@ const Cerca: React.FC = () => {
             <p>Cerca aliments i afegeix-los directament a la cistella.</p>
           </section>
 
-          <form className="formulari-cerca" onSubmit={cercar}>
+          <form className="formulari-cerca" onSubmit={cercar} aria-busy={carregant}>
             <IonItem className="camp-producte" lines="none">
               <IonInput
                 label="Nom del producte"
                 labelPlacement="stacked"
+                aria-describedby="ajuda-cerca"
                 placeholder="Ex.: llet, arròs..."
                 value={consulta}
                 maxlength={60}
@@ -114,6 +115,9 @@ const Cerca: React.FC = () => {
               Cerca
             </IonButton>
           </form>
+          <span id="ajuda-cerca" className="sr-only">
+            Escriu un aliment i prem Cerca per consultar el catàleg.
+          </span>
 
           {connectat === false && (
             <p className="missatge-xarxa" role="status">
@@ -122,8 +126,8 @@ const Cerca: React.FC = () => {
           )}
 
           {carregant && (
-            <div className="estat-carrega">
-              <IonProgressBar type="indeterminate" />
+            <div className="estat-carrega" role="status" aria-live="polite">
+              <IonProgressBar type="indeterminate" aria-label="Cercant productes" />
               <p>Buscant productes...</p>
             </div>
           )}
@@ -149,7 +153,9 @@ const Cerca: React.FC = () => {
               <div className="titol-seccio">
                 <div>
                   <h2>Resultats</h2>
-                  <p>{resultats.length} productes trobats</p>
+                  <p role="status" aria-live="polite">
+                    {resultats.length} {resultats.length === 1 ? 'producte trobat' : 'productes trobats'}
+                  </p>
                 </div>
               </div>
               <IonList className="llista-productes">
